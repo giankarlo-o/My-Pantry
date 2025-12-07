@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 interface RecipeDao {
     // insert a new recipe. if the recipe already exists, replace it
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(recipe: Recipe)
+    suspend fun insert(recipe: Recipe): Long
 
     // update an existing recipe
     @Update

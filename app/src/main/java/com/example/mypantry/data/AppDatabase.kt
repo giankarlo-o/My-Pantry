@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.mypantry.data.dao.IngredientDao
 import com.example.mypantry.data.dao.LogDao
 import com.example.mypantry.data.dao.PantryDao
@@ -16,6 +17,9 @@ import com.example.mypantry.data.model.PantryItem
 import com.example.mypantry.data.model.PlannerMeal
 import com.example.mypantry.data.model.Recipe
 import com.example.mypantry.data.model.RecipeIngredient
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 @Database(
     entities = [
@@ -44,8 +48,36 @@ abstract class AppDatabase : RoomDatabase() {
         @Volatile
         private var Instance: AppDatabase? = null
 
+        // callback to seed the database with sample data
+        private class AppDatabaseCallback(
+            private val scope: CoroutineScope
+        ) : RoomDatabase.Callback() {
+            // on creation of the database, seed it with sample data
+            override fun onCreate(db: SupportSQLiteDatabase) {
+                super.onCreate(db)
+
+                // get the database instance
+                Instance?.let { database ->
+                    scope.launch(Dispatchers.IO) {
+                        // seed the database with sample data
+                        SampleData.seedDatabase(
+                            ingredientDao = database.ingredientDao(),
+                            pantryDao = database.pantryDao(),
+                            recipeDao = database.recipeDao(),
+                            recipeIngredientDao = database.recipeIngredientDao(),
+                            logDao = database.logDao(),
+                            plannerMealDao = database.plannerMealDao()
+                        )
+                    }
+                }
+            }
+        }
+
         // method to get the database instance
         fun getDatabase(context: Context): AppDatabase {
+            // create a new coroutine scope
+            val applicationScope = CoroutineScope(Dispatchers.Default)
+
             // if the instance is not null, return it, otherwise create a new instance
             return Instance ?: synchronized(this) {
                 Room.databaseBuilder(
@@ -53,6 +85,8 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "app_database"
                 )
+                    // add a callback to seed the database with sample data
+                    .addCallback(AppDatabaseCallback(applicationScope))
                     // fallback to destructive migration when the schema changes
                     .fallbackToDestructiveMigration()
                     .build()
