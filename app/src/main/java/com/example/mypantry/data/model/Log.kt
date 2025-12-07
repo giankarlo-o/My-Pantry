@@ -20,7 +20,7 @@ import java.time.LocalDate
 data class Log(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0, // primary key
-    val recipeID: String, // foreign key to Recipe entity
+    val recipeID: Int, // foreign key to Recipe entity
     val dateLogged: Long, // timestamp for history sorting
     val notes: String, // user review/notes on the meal
     val imagePath: String, // local path to user uploaded image
