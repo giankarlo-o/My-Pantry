@@ -1,4 +1,4 @@
-package com.example.mypantry.ui.screens
+package com.example.mypantry.ui
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -99,22 +99,22 @@ fun MyPantryApp() {
             ) {
                 // defines the route for the Planner Screen
                 composable(route = Screen.Planner.route) {
-                    PlannerScreen(screen = Screen.Planner)
+                    _root_ide_package_.com.example.mypantry.ui.screens.PlannerScreen(screen = Screen.Planner)
                 }
 
                 // defines the route for the Recipe List Screen
                 composable(route = Screen.Recipes.route) {
-                    RecipeListScreen(screen = Screen.Recipes)
+                    _root_ide_package_.com.example.mypantry.ui.screens.RecipeListScreen(screen = Screen.Recipes)
                 }
 
                 // defines the route for the Pantry Screen
                 composable(route = Screen.Pantry.route) {
-                    PantryScreen(screen = Screen.Pantry)
+                    _root_ide_package_.com.example.mypantry.ui.screens.PantryScreen(screen = Screen.Pantry)
                 }
 
                 // defines the route for the Log Screen
                 composable(route = Screen.Log.route) {
-                    LogScreen(screen = Screen.Log)
+                    _root_ide_package_.com.example.mypantry.ui.screens.LogScreen(screen = Screen.Log)
                 }
             }
         }

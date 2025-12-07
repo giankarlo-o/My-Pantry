@@ -14,7 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun PlannerScreen(screen: Screen) {
+fun PlannerScreen(screen: com.example.mypantry.ui.Screen) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -38,5 +38,5 @@ fun PlannerScreen(screen: Screen) {
 @Preview
 @Composable
 fun PlannerScreenPreview() {
-    PlannerScreen(screen = Screen.Planner)
+    PlannerScreen(screen = _root_ide_package_.com.example.mypantry.ui.Screen.Planner)
 }
