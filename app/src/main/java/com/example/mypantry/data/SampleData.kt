@@ -37,7 +37,6 @@ object SampleData {
         ),
         notes = "Great for a weekend breakfast! Remember to use a non-stick pan.",
         imagePath = "",
-        ingredients = emptyList()
     )
     private val recipeChili = Recipe(
         name = "Simple Chicken Chili",
@@ -50,7 +49,6 @@ object SampleData {
         ),
         notes = "This recipe freezes well. Perfect for meal prep.",
         imagePath = "",
-        ingredients = emptyList()
     )
     private val allRecipes = listOf(recipePancakes, recipeChili)
 

@@ -2,10 +2,12 @@ package com.example.mypantry.data.model
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(
     tableName = "pantry_items",
+    indices = [Index(value = ["ingredientID"])],
     foreignKeys = [
         ForeignKey(
             entity = Ingredient::class,
