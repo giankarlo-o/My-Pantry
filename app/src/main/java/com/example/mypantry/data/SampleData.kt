@@ -36,6 +36,7 @@ object SampleData {
             "Cook until bubbles stop forming, then flip and cook until golden."
         ),
         notes = "Great for a weekend breakfast! Remember to use a non-stick pan.",
+        recipeDescription = "",
         imagePath = "",
     )
     private val recipeChili = Recipe(
@@ -48,6 +49,7 @@ object SampleData {
             "Bring to a simmer, season, and cook for 20 minutes."
         ),
         notes = "This recipe freezes well. Perfect for meal prep.",
+        recipeDescription = "",
         imagePath = "",
     )
     private val allRecipes = listOf(recipePancakes, recipeChili)
