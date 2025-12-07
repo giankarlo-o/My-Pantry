@@ -55,6 +55,7 @@ import com.example.mypantry.ui.screens.LogScreen
 import com.example.mypantry.ui.screens.PantryScreen
 import com.example.mypantry.ui.screens.PlannerScreen
 import com.example.mypantry.ui.screens.RecipeScreen
+import com.example.mypantry.ui.theme.MyPantryTheme
 
 
 // defines the different screens in the app
@@ -93,18 +94,6 @@ val navItems = listOf(
     Screen.Log
 )
 
-// theme for the app
-@Composable
-fun MyPantryAppTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = lightColorScheme(
-            primary = Color(0xFF1E88E5),
-            onPrimary = Color.White,
-            surface = Color(0xFFF0F0F0)
-        ),
-        content = content
-    )
-}
 
 // main app composable function
 @Composable
@@ -112,7 +101,7 @@ fun MyPantryApp() {
     // initializes the NavController that manages the navigation between the screens
     val navController = rememberNavController()
 
-    MyPantryAppTheme {
+    MyPantryTheme {
         // provides structure for the main screens
         Scaffold(
             modifier = Modifier.fillMaxSize(),

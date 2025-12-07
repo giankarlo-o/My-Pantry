@@ -98,7 +98,8 @@ fun RecipeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = if (isDetailView) "Recipe Details" else screen.title) },
+                title = {
+                    Text(text = if (isDetailView) "Recipe Details" else "Your Recipes") },
                 navigationIcon = {
                     if (isDetailView) {
                         IconButton(onClick = {
@@ -206,7 +207,7 @@ fun RecipeListView(
                     )
                 } else {
                     Text(
-                        text = "Your Recipes",
+                        text = "",
                         style = MaterialTheme.typography.titleLarge
                     )
                     IconButton(onClick = { isSearching = true }) {
