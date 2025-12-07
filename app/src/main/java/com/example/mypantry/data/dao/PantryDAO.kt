@@ -52,7 +52,12 @@ interface PantryDao {
         INNER JOIN ingredients AS I ON P.ingredientID = I.id
         ORDER BY I.name ASC
     """)
-    fun getAllItems(): Flow<List<PantryItemWithIngredient>>
+    fun getAllItemsWithIngredient(): Flow<List<PantryItemWithIngredient>>
+
+    //
+    @Transaction
+    @Query("SELECT * FROM pantry_items")
+    fun getAllItems(): Flow<List<PantryItem>>
 
     // get all ingredient IDs in the pantry
     @Query("SELECT DISTINCT ingredientID FROM pantry_items")

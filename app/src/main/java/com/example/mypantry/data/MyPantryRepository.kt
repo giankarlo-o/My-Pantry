@@ -15,6 +15,7 @@ import com.example.mypantry.data.model.Recipe
 import com.example.mypantry.data.model.RecipeIngredient
 import com.example.mypantry.data.model.RecipeIngredientWithDetails
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 
 // repository class for the app's data
 class MyPantryRepository(
@@ -26,13 +27,36 @@ class MyPantryRepository(
     private val recipeIngredientDao: RecipeIngredientDao
 ) {
     // --- Pantry Item methods
-    fun getAllPantryItems(): Flow<List<PantryItemWithIngredient>> = pantryDao.getAllItems()
+    fun getAllPantryItems(): Flow<List<PantryItem>> = pantryDao.getAllItems()
+    fun getAllPantryItemsWithIngredient(): Flow<List<PantryItemWithIngredient>> = pantryDao.getAllItemsWithIngredient()
     fun getAllIngredientIds(): Flow<List<Int>> = pantryDao.getAllIngredientIds()
     fun getPantryItemWithIngredient(id: Int): Flow<PantryItemWithIngredient> = pantryDao.getItemWithIngredient(id)
     fun getPantryItem(id: Int): Flow<PantryItem> = pantryDao.getItem(id)
     suspend fun insertPantryItem(item: PantryItem) = pantryDao.insert(item)
     suspend fun updatePantryItem(item: PantryItem) = pantryDao.update(item)
     suspend fun deletePantryItem(item: PantryItem) = pantryDao.delete(item)
+
+    // subtract from pantry
+    suspend fun subtractFromPantry(ingredientID: Int, quantity: Double) {
+        // get the current pantry item
+        val currentPantryItem = pantryDao.getAllItems().first().find { it.ingredientID == ingredientID }
+
+        // if the pantry item exists, subtract the quantity
+        currentPantryItem?.let { item ->
+            val newQuantity = item.currentQuantity - quantity
+
+            if (newQuantity <= 0) {
+                // if the quantity is less than or equal to 0, delete the item
+                pantryDao.delete(item)
+
+            } else {
+                // otherwise, update the quantity
+                val updatedItem = item.copy(currentQuantity = newQuantity)
+                pantryDao.update(updatedItem)
+            }
+        }
+        // if the pantry item does not exist, do nothing
+    }
 
     // --- Ingredient methods
     fun getAllIngredients(): Flow<List<Ingredient>> = ingredientDao.getAllIngredients()

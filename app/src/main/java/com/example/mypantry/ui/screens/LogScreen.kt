@@ -14,7 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun LogScreen(screen: Screen) {
+fun LogScreen(screen: com.example.mypantry.ui.Screen) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -38,5 +38,5 @@ fun LogScreen(screen: Screen) {
 @Preview
 @Composable
 fun LogScreenPreview() {
-    LogScreen(screen = Screen.Log)
+    LogScreen(screen = _root_ide_package_.com.example.mypantry.ui.Screen.Log)
 }

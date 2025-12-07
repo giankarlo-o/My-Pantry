@@ -14,7 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun PantryScreen(screen: Screen) {
+fun PantryScreen(screen: com.example.mypantry.ui.Screen) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -38,5 +38,5 @@ fun PantryScreen(screen: Screen) {
 @Preview
 @Composable
 fun PantryScreenPreview() {
-    PantryScreen(screen = Screen.Pantry)
+    PantryScreen(screen = _root_ide_package_.com.example.mypantry.ui.Screen.Pantry)
 }
