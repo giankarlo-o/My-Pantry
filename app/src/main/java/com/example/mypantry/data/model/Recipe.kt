@@ -9,6 +9,7 @@ data class Recipe(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0, // primary key
     val name: String,
+    val recipeDescription: String,
     val baseServings: Int, // required for math logic, scaling servings
     val timeMinutes: Int, // for display and filtering/sorting
     val steps: List<String>,
