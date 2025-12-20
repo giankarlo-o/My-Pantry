@@ -1,4 +1,4 @@
-package com.example.mypantry.data
+package com.example.mypantry.data.db
 
 import com.example.mypantry.data.dao.IngredientDao
 import com.example.mypantry.data.dao.LogDao
@@ -6,7 +6,12 @@ import com.example.mypantry.data.dao.PantryDao
 import com.example.mypantry.data.dao.PlannerMealDao
 import com.example.mypantry.data.dao.RecipeDao
 import com.example.mypantry.data.dao.RecipeIngredientDao
-import com.example.mypantry.data.model.*
+import com.example.mypantry.data.model.Ingredient
+import com.example.mypantry.data.model.Log
+import com.example.mypantry.data.model.PantryItem
+import com.example.mypantry.data.model.PlannerMeal
+import com.example.mypantry.data.model.Recipe
+import com.example.mypantry.data.model.RecipeIngredient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.Instant
@@ -16,12 +21,17 @@ import java.util.concurrent.TimeUnit
 object SampleData {
 
     // --- Ingredients
-    private val ingredientFlour = Ingredient(name = "All-Purpose Flour", unit = "g", category = "Baking")
-    private val ingredientSugar = Ingredient(name = "Granulated Sugar", unit = "g", category = "Baking")
+    private val ingredientFlour =
+        Ingredient(name = "All-Purpose Flour", unit = "g", category = "Baking")
+    private val ingredientSugar =
+        Ingredient(name = "Granulated Sugar", unit = "g", category = "Baking")
     private val ingredientEggs = Ingredient(name = "Eggs", unit = "unit", category = "Dairy")
-    private val ingredientChicken = Ingredient(name = "Chicken Breast", unit = "g", category = "Meat")
-    private val ingredientBeans = Ingredient(name = "Black Beans", unit = "can", category = "Canned Goods")
-    private val ingredientTomatoes = Ingredient(name = "Diced Tomatoes", unit = "can", category = "Canned Goods")
+    private val ingredientChicken =
+        Ingredient(name = "Chicken Breast", unit = "g", category = "Meat")
+    private val ingredientBeans =
+        Ingredient(name = "Black Beans", unit = "can", category = "Canned Goods")
+    private val ingredientTomatoes =
+        Ingredient(name = "Diced Tomatoes", unit = "can", category = "Canned Goods")
     private val allIngredients = listOf(ingredientFlour, ingredientSugar, ingredientEggs, ingredientChicken, ingredientBeans, ingredientTomatoes)
 
     // --- Recipes
@@ -64,7 +74,9 @@ object SampleData {
     ) = withContext(Dispatchers.IO) {
         // --- seed Ingredients
         val insertedIngredientIds = allIngredients.map { ingredientDao.insert(it).toInt() }
-        val mappedIngredients = allIngredients.zip(insertedIngredientIds) { ingredient, id -> ingredient.copy(id = id) }.associateBy { it.name }
+        val mappedIngredients =
+            allIngredients.zip(insertedIngredientIds) { ingredient, id -> ingredient.copy(id = id) }
+                .associateBy { it.name }
 
         // --- seed Recipes
         val recipePancakesId = recipeDao.insert(recipePancakes).toInt()

@@ -12,3 +12,9 @@ data class Ingredient(
     val unit: String,
     val category: String? = null // optional category for filtering
 )
+
+data class IngredientDraft(
+    val name: String,
+    val quantity: Double,
+    val unit: String
+)

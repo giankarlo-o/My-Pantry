@@ -60,7 +60,8 @@ class MyPantryRepository(
 
     // --- Ingredient methods
     fun getAllIngredients(): Flow<List<Ingredient>> = ingredientDao.getAllIngredients()
-    fun getIngredient(id: Int): Flow<Ingredient> = ingredientDao.getIngredient(id)
+    fun getIngredientById(id: Int): Flow<Ingredient> = ingredientDao.getIngredientById(id)
+    fun getIngredientByName(name: String): Ingredient? = ingredientDao.getIngredientByName(name)
     suspend fun insertIngredient(ingredient: Ingredient) = ingredientDao.insert(ingredient)
     suspend fun updateIngredient(ingredient: Ingredient) = ingredientDao.update(ingredient)
     suspend fun deleteIngredient(ingredient: Ingredient) = ingredientDao.delete(ingredient)
@@ -69,6 +70,7 @@ class MyPantryRepository(
     fun getAllRecipes(): Flow<List<Recipe>> = recipeDao.getAllRecipes()
     fun getRecipe(id: Int): Flow<Recipe> = recipeDao.getRecipe(id)
     suspend fun insertRecipe(recipe: Recipe) = recipeDao.insert(recipe)
+    suspend fun insertRecipeWithIngredients(recipe: Recipe, ingredients: List<Ingredient>) = recipeDao.insertRecipeWithIngredients(recipe, ingredients)
     suspend fun updateRecipe(recipe: Recipe) = recipeDao.update(recipe)
     suspend fun deleteRecipe(recipe: Recipe) = recipeDao.delete(recipe)
 
@@ -89,7 +91,35 @@ class MyPantryRepository(
     // --- RecipeIngredient methods
     fun getAllRecipeIngredients(): Flow<List<RecipeIngredientWithDetails>> = recipeIngredientDao.getAllRecipeIngredientsWithDetails()
     fun getIngredientsForRecipe(recipeID: Int): Flow<List<RecipeIngredientWithDetails>> = recipeIngredientDao.getIngredientsForRecipe(recipeID)
-    suspend fun insertRecipeIngredient(recipeIngredient: RecipeIngredient) = recipeIngredientDao.insert(recipeIngredient)
+    suspend fun insertRecipeIngredient(recipe: Recipe, ingredients: List<Ingredient>, quantity: Double, unit: String) {
+        val recipeID = recipeDao.insert(recipe).toInt() // insert the recipe and get its ID
+
+        for(i in ingredients) {
+            // check if the ingredient already exists
+            val existingIngredient = ingredientDao.getIngredientByName(i.name)
+
+            val ingredientID = if(existingIngredient == null) {
+                // if the ingredient does not exist, insert it and get its ID
+                ingredientDao.insert(
+                    Ingredient(
+                        name = i.name, unit = i.unit
+                    )
+                ).toInt()
+            } else {
+                existingIngredient.id
+            }
+
+            // insert the recipe ingredient
+            recipeIngredientDao.insert(
+                RecipeIngredient(
+                    recipeID = recipeID,
+                    ingredientID = ingredientID,
+                    quantity = quantity,
+                    unit = unit // unit specific to the recipe
+                )
+            )
+        }
+    }
     suspend fun updateRecipeIngredient(recipeIngredient: RecipeIngredient) = recipeIngredientDao.update(recipeIngredient)
     suspend fun deleteRecipeIngredient(recipeIngredient: RecipeIngredient) = recipeIngredientDao.delete(recipeIngredient)
 }

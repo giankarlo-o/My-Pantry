@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -39,7 +38,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -54,7 +52,7 @@ import androidx.navigation.navArgument
 import com.example.mypantry.ui.screens.LogScreen
 import com.example.mypantry.ui.screens.PantryScreen
 import com.example.mypantry.ui.screens.PlannerScreen
-import com.example.mypantry.ui.screens.RecipeScreen
+import com.example.mypantry.ui.screens.recipeScreen.RecipeScreen
 
 
 // defines the different screens in the app

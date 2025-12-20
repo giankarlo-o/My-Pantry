@@ -1,4 +1,4 @@
-package com.example.mypantry.data
+package com.example.mypantry.data.db
 
 import android.content.Context
 import androidx.room.Database
@@ -6,6 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.example.mypantry.data.db.SampleData
 import com.example.mypantry.data.dao.IngredientDao
 import com.example.mypantry.data.dao.LogDao
 import com.example.mypantry.data.dao.PantryDao
@@ -53,7 +54,7 @@ abstract class AppDatabase : RoomDatabase() {
         // callback to seed the database with sample data
         private class AppDatabaseCallback(
             private val scope: CoroutineScope
-        ) : RoomDatabase.Callback() {
+        ) : Callback() {
             // on creation of the database, seed it with sample data
             override fun onCreate(db: SupportSQLiteDatabase) {
                 super.onCreate(db)

@@ -2,7 +2,7 @@ package com.example.mypantry
 
 import android.app.Application
 import android.content.Context
-import com.example.mypantry.data.AppDatabase
+import com.example.mypantry.data.db.AppDatabase
 import com.example.mypantry.data.MyPantryRepository
 
 // AppContainer interface for dependency injection

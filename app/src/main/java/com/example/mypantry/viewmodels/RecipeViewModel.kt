@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.mypantry.ApplicationContainer
 import com.example.mypantry.data.MyPantryRepository
+import com.example.mypantry.data.model.Ingredient
 import com.example.mypantry.data.model.Recipe
 import com.example.mypantry.data.model.RecipeIngredient
 import com.example.mypantry.data.model.RecipeIngredientWithDetails
@@ -108,9 +109,16 @@ class RecipeViewModel(private val myPantryRepository: MyPantryRepository) : View
     // --- Recipe CRUD methods
 
     // insert a new recipe
-    fun insertRecipe(recipe: Recipe) {
+    fun insertRecipe(recipe: Recipe, ingredients: List<Ingredient>) {
         viewModelScope.launch {
             myPantryRepository.insertRecipe(recipe)
+        }
+    }
+
+    // insert a new recipe with ingredients
+    fun insertRecipeWithIngredients(recipe: Recipe, ingredients: List<Ingredient>) {
+        viewModelScope.launch {
+            myPantryRepository.insertRecipeWithIngredients(recipe, ingredients)
         }
     }
 
@@ -131,9 +139,9 @@ class RecipeViewModel(private val myPantryRepository: MyPantryRepository) : View
     // --- RecipeIngredient CRUD methods
 
     // insert a new recipe ingredient
-    fun insertRecipeIngredient(recipeIngredient: RecipeIngredient) {
+    fun insertRecipeIngredient(recipe: Recipe, ingredients: List<Ingredient>, quantity: Double, unit: String) {
         viewModelScope.launch {
-            myPantryRepository.insertRecipeIngredient(recipeIngredient)
+            myPantryRepository.insertRecipeIngredient(recipe, ingredients, quantity, unit)
         }
     }
 

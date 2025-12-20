@@ -20,9 +20,13 @@ interface IngredientDao {
 
     // get a single ingredient by its ID
     @Query("SELECT * from ingredients WHERE id = :id")
-    fun getIngredient(id: Int): Flow<Ingredient>
+    fun getIngredientById(id: Int): Flow<Ingredient>
 
     // get all ingredients, sorted by name
     @Query("SELECT * from ingredients ORDER BY name ASC")
     fun getAllIngredients(): Flow<List<Ingredient>>
+
+    //
+    @Query("SELECT * FROM ingredients WHERE name = :name LIMIT 1")
+    fun getIngredientByName(name: String): Ingredient?
 }

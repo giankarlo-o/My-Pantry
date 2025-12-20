@@ -1,16 +1,13 @@
-package com.example.mypantry.ui.screens
+package com.example.mypantry.ui.screens.recipeScreen
 
-import android.R.attr.label
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.Animation
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +24,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
@@ -47,6 +46,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -59,24 +59,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import com.example.mypantry.data.MyPantryRepository
+import com.example.mypantry.data.model.Ingredient
 import com.example.mypantry.data.model.Recipe
+import com.example.mypantry.data.model.RecipeIngredient
 import com.example.mypantry.data.model.RecipeIngredientWithDetails
-import com.example.mypantry.ui.RecipeDetailView
+import com.example.mypantry.ui.Screen
 import com.example.mypantry.viewmodels.RecipeDetails
-import com.example.mypantry.viewmodels.RecipeUiState
 import com.example.mypantry.viewmodels.RecipeViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import okhttp3.internal.platform.android.AndroidSocketAdapter.Companion.factory
 import kotlin.math.roundToInt
 
 // the main entry point for the recipe screen, manages navigation between list view and details view
@@ -84,7 +83,7 @@ import kotlin.math.roundToInt
 @Composable
 fun RecipeScreen(
     viewModel: RecipeViewModel = viewModel(factory = RecipeViewModel.Factory),
-    screen: com.example.mypantry.ui.Screen
+    screen: Screen
 ) {
     // collect the ui state from the view model
     val uiState by viewModel.uiState.collectAsState()
@@ -357,7 +356,7 @@ fun RecipeDetailView(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(16.dp)
     ) {
         item {
             // recipe image, optional
@@ -509,6 +508,129 @@ fun RecipeDetailView(
     }
 }
 
+@Composable
+fun CreateRecipeView(
+    viewModel: RecipeViewModel = viewModel(factory = RecipeViewModel.Factory)
+){
+
+    // attributes for the new recipe
+    var newRecipeName by remember {mutableStateOf("")}
+    var newRecipeDescription by remember {mutableStateOf("")}
+    var newRecipeSteps by remember {mutableStateOf(listOf<String>())}
+    var newRecipeNotes by remember {mutableStateOf("")}
+    var newRecipeImagePath by remember {mutableStateOf("")}
+    var newRecipeBaseServings by remember { mutableIntStateOf(1) }
+    var newRecipeTimeMinutes by remember { mutableIntStateOf(0) }
+
+    // ingredients for the new recipe
+    var newIngredients by remember { mutableStateOf(listOf<Ingredient>()) }
+    var showPopup by remember { mutableStateOf(false) }
+
+    // create a new recipe object
+    val newRecipe: Recipe
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp)
+    ) {
+        item {
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = "Create a New Recipe",
+                style = MaterialTheme.typography.headlineLarge
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+
+            Text(
+                text = "Name",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            TextField(
+                value = newRecipeName,
+                onValueChange = { newRecipeName = it },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = "Description",
+                style = MaterialTheme.typography.titleMedium
+            )
+            TextField(
+                value = newRecipeDescription,
+                onValueChange = { newRecipeDescription = it },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // add ingredients
+            Text(
+                text = "Ingredients",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            //
+            Button(
+                onClick = {
+                    showPopup = true
+                }
+            ) {
+                Text("Add Ingredient")
+            }
+
+            // display current ingredients
+            newIngredients.forEach { i ->
+                Text("- ${i.name}, ${i.quantity} ${i.unit}")
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            //
+            Button(
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    val recipe = Recipe(
+                        name = newRecipeName,
+                        recipeDescription = newRecipeDescription,
+                        baseServings = newRecipeBaseServings,
+                        timeMinutes = newRecipeTimeMinutes,
+                        steps = newRecipeSteps,
+                        notes = newRecipeNotes,
+                        imagePath = newRecipeImagePath
+                    )
+                    viewModel.insertRecipe(recipe, newIngredients)
+                }
+            ) {
+                Text("Save Recipe")
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = "Steps",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = "Notes",
+                style = MaterialTheme.typography.titleMedium
+            )
+            TextField(
+                value = newRecipeNotes,
+                onValueChange = { newRecipeNotes = it },
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+    }
+}
+
 @Preview(name = "1. Recipe List View", showBackground = true)
 @Composable
 fun RecipeScreenListPreview() {
@@ -596,5 +718,13 @@ fun RecipeScreenDetailPreview() {
             details = mockDetails,
             onScalingFactorChange = { /* Slider change disabled for preview */ }
         )
+    }
+}
+
+@Preview
+@Composable
+fun RecipeCreationPreview(){
+    MaterialTheme {
+        CreateRecipeView()
     }
 }

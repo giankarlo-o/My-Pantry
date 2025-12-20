@@ -1,4 +1,4 @@
-package com.example.mypantry.data
+package com.example.mypantry.data.db
 
 import androidx.room.TypeConverter
 import com.google.gson.Gson
